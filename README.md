@@ -20,6 +20,17 @@ A Model Context Protocol (MCP) server that provides integration with the [Givebu
 - **Plans**: Manage recurring donation plans
 - **Funds**: Create, update, and delete fund designations
 
+## API limitations
+
+Two workflows that exist in the Givebutter dashboard are **not fully exposed by the public API**:
+
+- **Cover images**: there is no `/media`, `/uploads`, or `/files` endpoint, so a file cannot be uploaded. A cover can only be set on `update_campaign`, by URL (`cover.source` of `upload`, `youtube`, `vimeo`, `twitch` or `facebook`); `create_campaign` does not accept one.
+- **Campaign updates / posts**: the dashboard's "Updates" feature (which auto-emails sponsors) has no public API endpoint.
+
+## Breaking change in 1.2.0
+
+`create_campaign` and `update_campaign`: the parameter previously named `description` is now `campaign_description`. The Givebutter API field is still `description` over the wire — only the MCP-facing parameter name changed, to disambiguate from the MCP envelope's `description` and stop LLM consumers from putting metadata into the campaign body. Callers passing `description` will need to rename.
+
 ## Installation
 
 ```bash
@@ -72,8 +83,8 @@ claude mcp add givebutter -e GIVEBUTTER_API_KEY=your-api-key -- node /path/to/gi
 |------|-------------|
 | `list_campaigns` | List campaigns, optionally scoped to `benefiting`, `chapters` or `all` |
 | `get_campaign` | Get details of a specific campaign |
-| `create_campaign` | Create a new campaign |
-| `update_campaign` | Update an existing campaign |
+| `create_campaign` | Create a new campaign (page body goes in `campaign_description`) |
+| `update_campaign` | Partially update an existing campaign, including its cover |
 | `delete_campaign` | Delete a campaign |
 
 ### Contacts
@@ -264,6 +275,7 @@ funds, plans, tickets, payouts and webhooks use opaque **string** IDs (tid/fid/u
 npm run build      # compile to dist/
 npm test           # typecheck + run the test suite (no network required)
 npm run typecheck  # types only
+npm run smoke      # live API smoke test; needs GIVEBUTTER_API_KEY, creates and deletes real records
 ```
 
 `tests/fixtures/expected-routes.ts` is a golden table of every tool's method and path.

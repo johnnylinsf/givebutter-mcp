@@ -45,6 +45,18 @@ test("remove_household_contact: same two args, but both are path params", () => 
   assert.equal(plan.body, undefined);
 });
 
+test("campaign_description goes over the wire as description", () => {
+  for (const name of ["create_campaign", "update_campaign"]) {
+    const plan = buildRequestPlan(tool(name), {
+      campaign_id: 7,
+      title: "Gala",
+      campaign_description: "<p>Join us</p>",
+    });
+    assert.equal(plan.body?.description, "<p>Join us</p>", `${name}: description not sent`);
+    assert.ok(!("campaign_description" in (plan.body ?? {})), `${name}: arg name leaked`);
+  }
+});
+
 test("restore_contact sends a bodyless PATCH", () => {
   const plan = buildRequestPlan(tool("restore_contact"), { contact_id: 5 });
   assert.equal(plan.method, "PATCH");

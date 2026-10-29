@@ -40,7 +40,7 @@ export function buildRequestPlan(
   for (const [key, value] of Object.entries(args)) {
     if (pathParams.has(key) || value === undefined) continue;
     if (def.paginated && (key === "page" || key === "per_page")) continue;
-    rest[key] = value;
+    rest[def.wireNames?.[key] ?? key] = value;
   }
 
   const query: Record<string, string> = {};

@@ -23,6 +23,12 @@ export interface ToolDef {
   /** Paginated list endpoint: the registrar injects page/per_page and surfaces meta. */
   readonly paginated?: boolean;
   /**
+   * Arg name → API field name, for args exposed under a different name than the wire
+   * field (e.g. campaign_description → description, so an LLM caller cannot confuse the
+   * campaign body with the MCP envelope's own "description").
+   */
+  readonly wireNames?: Readonly<Record<string, string>>;
+  /**
    * Escape hatch for an endpoint that does not fit the generic path. All 65 current
    * tools do fit, so this is unused — it exists so the pattern can never become a
    * reason to avoid adding a tool.

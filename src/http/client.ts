@@ -56,8 +56,11 @@ export function createClient(options: ClientOptions): GivebutterClient {
       }
 
       if (response.ok) {
-        if (response.status === 204) return { success: true } as T;
-        return (await response.json()) as T;
+        // Some endpoints (notably DELETE /campaigns/:id) answer 200 with an empty body
+        // rather than 204, so trust the body length, not the status.
+        const text = await response.text();
+        if (text.length === 0) return { success: true } as T;
+        return JSON.parse(text) as T;
       }
 
       const retryAfterMs = parseRetryAfter(response.headers.get("retry-after"), now());

@@ -51,7 +51,8 @@ export const householdTools = defineTools([
   },
   {
     name: "delete_household",
-    description: "Delete a household",
+    description:
+      "Delete a household. A 404 typically means the household is not in this API key's scope, not a wrapper bug.",
     method: "DELETE",
     path: "/households/:household_id",
     input: { household_id: z.number().describe("The household ID to delete") },

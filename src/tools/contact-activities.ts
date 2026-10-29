@@ -54,7 +54,8 @@ export const contactActivityTools = defineTools([
   },
   {
     name: "delete_contact_activity",
-    description: "Delete a contact activity",
+    description:
+      "Delete a contact activity. A 404 typically means scope/permission, not a wrapper bug. May return 422 with field-level errors for validation failures.",
     method: "DELETE",
     path: "/contacts/:contact_id/activities/:activity_id",
     input: { contact_id, activity_id: z.number().describe("The activity ID to delete") },

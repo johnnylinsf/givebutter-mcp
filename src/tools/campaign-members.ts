@@ -21,7 +21,8 @@ export const campaignMemberTools = defineTools([
   },
   {
     name: "delete_campaign_member",
-    description: "Remove a member from a campaign",
+    description:
+      "Remove a member from a campaign. A 404 typically means the campaign or member is not in this API key's scope, not a wrapper bug.",
     method: "DELETE",
     path: "/campaigns/:campaign_id/members/:member_id",
     input: { campaign_id, member_id: z.number().describe("The member ID to remove") },

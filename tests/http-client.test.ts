@@ -42,6 +42,16 @@ test("204 No Content resolves rather than failing to parse JSON", async () => {
   assert.deepEqual(result, { success: true });
 });
 
+test("200 with an empty body resolves rather than failing to parse JSON", async () => {
+  // DELETE /campaigns/:id does this in production: the delete lands, then a naive
+  // response.json() throws and the tool reports a failure that did not happen.
+  const { fn } = fakeFetch([{ status: 200 }]);
+  const client = createClient({ ...base, fetch: fn });
+
+  const result = await client.request({ method: "DELETE", path: "/campaigns/7", query: {} });
+  assert.deepEqual(result, { success: true });
+});
+
 test("429 is retried after Retry-After, then succeeds", async () => {
   const { fn, calls } = fakeFetch([
     { status: 429, headers: { "retry-after": "2" } },

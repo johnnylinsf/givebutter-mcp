@@ -30,7 +30,8 @@ export const householdContactTools = defineTools([
   },
   {
     name: "remove_household_contact",
-    description: "Remove a contact from a household",
+    description:
+      "Remove a contact from a household. Returns the updated household with its remaining contacts. A 404 typically means scope/permission, not a wrapper bug.",
     method: "DELETE",
     path: "/households/:household_id/contacts/:contact_id",
     input: { household_id, contact_id: z.number().describe("The contact ID to remove") },

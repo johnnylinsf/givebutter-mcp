@@ -54,7 +54,8 @@ export const webhookTools = defineTools([
   },
   {
     name: "delete_webhook",
-    description: "Delete a webhook",
+    description:
+      "Delete a webhook. A 404 typically means the webhook is not in this API key's scope, not a wrapper bug.",
     method: "DELETE",
     path: "/webhooks/:webhook_id",
     input: { webhook_id: z.string().describe("The webhook ID to delete") },

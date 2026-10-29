@@ -21,7 +21,8 @@ export const campaignTeamTools = defineTools([
   },
   {
     name: "delete_campaign_team",
-    description: "Delete a team from a campaign",
+    description:
+      "Delete a team from a campaign. A 404 typically means the campaign or team is not in this API key's scope, not a wrapper bug.",
     method: "DELETE",
     path: "/campaigns/:campaign_id/teams/:team_id",
     input: { campaign_id, team_id: z.number().describe("The team ID to delete") },

@@ -65,7 +65,7 @@ export const discountCodeTools = defineTools([
   {
     name: "delete_discount_code",
     description:
-      "Delete a discount code (cannot delete codes already used - deactivate instead)",
+      "Delete a discount code. Constraints: (1) the API returns 422 'Cannot delete a discount code that has been used. Please update its status to inactive.' if the code has been used — call update_discount_code with active:false instead; (2) a 404 typically means scope/permission, not a wrapper bug.",
     method: "DELETE",
     path: "/campaigns/:campaign_id/discount-codes/:discount_code_id",
     input: {

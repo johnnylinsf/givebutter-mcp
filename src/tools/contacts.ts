@@ -148,7 +148,8 @@ export const contactTools = defineTools([
   },
   {
     name: "delete_contact",
-    description: "Archive a contact (soft delete)",
+    description:
+      "Archive a contact (soft delete — recoverable via restore_contact). A 404 typically means the contact is not in this API key's scope, not a wrapper bug.",
     method: "DELETE",
     path: "/contacts/:contact_id",
     input: { contact_id: z.number().describe("The contact ID to archive") },

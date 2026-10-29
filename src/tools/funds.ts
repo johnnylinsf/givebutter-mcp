@@ -40,7 +40,8 @@ export const fundTools = defineTools([
   },
   {
     name: "delete_fund",
-    description: "Delete a fund/designation",
+    description:
+      "Delete a fund/designation. A 404 typically means the fund is not in this API key's scope, not a wrapper bug.",
     method: "DELETE",
     path: "/funds/:fund_id",
     input: { fund_id: z.string().describe("The fund ID to delete") },
